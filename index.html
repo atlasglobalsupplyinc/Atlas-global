@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Global Supply | Premium Grains & Teas</title>
+<meta name="description" content="CFIA-licensed federal importer of premium Basmati rice and fine teas for wholesale buyers across Canada.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a12;--bg2:#17231a;--bg3:#0a120c;--line:#2a3a2d;--gold:#c9a84c;--text:#f2efe6;--mute:#9aa59c;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:rgba(15,26,18,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{max-width:1240px;margin:auto;padding:14px 32px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:26px;color:var(--gold);letter-spacing:.03em;margin-right:auto}
+.logo{width:52px;height:52px;border-radius:50%;flex:none}
+.links{display:flex;gap:30px}
+.links a{padding:4px 0;border-bottom:2px solid transparent;font-weight:400}
+.links a.on{color:var(--gold);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;font-weight:500;border:1px solid var(--gold);color:var(--gold);letter-spacing:.08em;font-size:14px;text-transform:uppercase;text-align:center}
+.btn.fill{background:var(--gold);color:#0f1a12;text-transform:none;letter-spacing:0;font-size:16px}
+.btn.ghost{border-color:var(--line);color:var(--text);text-transform:none;letter-spacing:0;font-size:16px}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff;border-radius:40px;text-transform:none;letter-spacing:0;font-size:16px}
+.menu{display:none;border:1px solid var(--gold);color:var(--gold);padding:8px 14px}
+.page{display:none}.page.on{display:block}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+.sec{padding:96px 0}
+.alt{background:var(--bg2)}
+.eyebrow{display:flex;align-items:center;gap:16px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:14px;font-weight:400;margin-bottom:18px}
+.eyebrow:before{content:"";width:56px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1}
+h1{font-size:clamp(44px,7vw,92px)}
+.h1s{font-size:clamp(40px,5.5vw,72px)}
+h2{font-size:clamp(34px,4.5vw,56px);margin-bottom:18px}
+h3{font-size:28px}
+.lead{color:var(--mute);font-size:19px;max-width:720px}
+.hero{min-height:82vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(15,26,18,.97) 30%,rgba(15,26,18,.55)),repeating-linear-gradient(115deg,#3a3a22 0 18px,#4d4a2c 18px 36px,#2c3320 36px 52px)}
+.hero h1{margin:8px 0 28px;max-width:1000px}
+.hero .lead{margin-bottom:40px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.badges{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.badges div{padding:44px 24px;text-align:center;border-right:1px solid var(--line)}
+.badges div:last-child{border:0}
+.badges b{display:block;font-weight:500;font-size:19px}
+.badges b:before{content:"";display:block;width:32px;height:1px;background:var(--gold);margin:0 auto 22px}
+.badges span{color:var(--mute);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.pic{width:100%;border:1px solid var(--line);object-fit:cover}
+.list{display:grid;gap:34px;margin-top:36px}
+.list>div{display:grid;grid-template-columns:56px 1fr;gap:22px}
+.list i,.vals i{font-style:normal;width:56px;height:56px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:var(--serif)}
+.list h3{font-size:24px;margin-bottom:6px}
+.list p{color:var(--mute)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:8px}
+.card{border:1px solid var(--line);background:var(--bg2);padding:44px;text-align:left;display:block;width:100%;transition:border-color .2s}
+button.card:hover,a.card:hover{border-color:var(--gold)}
+.card .n{font-family:var(--serif);font-size:48px;color:#6d5f2b;display:flex;justify-content:space-between}
+.card .n span{width:56px;height:56px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:22px;font-family:var(--sans)}
+.card h3{font-size:40px;margin:22px 0 6px}
+.card small{display:block;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:16px;font-weight:400}
+.card p{color:var(--mute)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tags span{border:1px solid var(--line);padding:6px 14px;font-size:14px;color:var(--mute)}
+.tags .g{border-color:var(--gold);color:var(--gold)}
+.back{color:var(--gold);margin-bottom:28px;display:inline-block;font-weight:400}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.pcard{border:1px solid var(--line);background:var(--bg2);display:block;text-align:left;width:100%;transition:border-color .2s}
+button.pcard:hover{border-color:var(--gold)}
+.pcard .im{aspect-ratio:4/3;background:#0a120c;display:grid;place-items:center;overflow:hidden}
+.pcard .im img{width:100%;height:100%;object-fit:cover}
+.pcard .im em{font-style:normal;color:var(--mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.pcard .tx{padding:26px}
+.pcard h3{font-size:30px;margin-bottom:4px}
+.pcard small{color:var(--gold);font-size:14px;display:block;margin-bottom:12px}
+.pcard p{color:var(--mute);font-size:15px}
+.soon{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;font-size:14px;margin-top:18px}
+.frame{border:1px solid var(--line);background:var(--bg2);padding:24px}
+.frame img{width:100%;max-height:640px;object-fit:contain}
+.frame .none{aspect-ratio:4/5;display:grid;place-items:center;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:14px;text-align:center}
+.cap{color:var(--mute);font-size:14px;margin-top:12px}
+.lab{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:400;margin:34px 0 14px}
+.sz{display:flex;gap:10px;flex-wrap:wrap}
+.sz span{border:1px solid var(--line);background:var(--bg2);padding:10px 20px}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.spec div:last-child{border-bottom:1px solid var(--line)}
+.spec span:first-child{color:var(--mute)}
+.spec span:last-child{text-align:right}
+.empty{border:1px dashed var(--gold);padding:72px 32px;text-align:center;margin-top:40px}
+.empty h3{margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.stats div{border:1px solid var(--line);padding:26px}
+.stats b{font-family:var(--serif);font-size:42px;font-weight:600;display:block;line-height:1.1}
+.stats span{color:var(--mute);font-size:15px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.vals>div{border:1px solid var(--line);background:var(--bg);padding:40px;display:grid;grid-template-columns:56px 1fr;gap:24px}
+.vals h3{font-size:26px;margin-bottom:8px}
+.vals p{color:var(--mute)}
+.cert{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cert>div{border:1px solid var(--line);background:var(--bg2);padding:40px}
+.cert .hd{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center;margin-bottom:22px}
+.cert .hd i{font-style:normal;width:64px;height:64px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:var(--serif)}
+.cert h3{font-size:28px}
+.cert .hd span{color:var(--gold);font-size:16px}
+.cert p{color:var(--mute);margin-bottom:20px}
+.cert ul{list-style:none;color:var(--mute);font-size:15px}
+.cert li{padding-left:22px;position:relative;margin-bottom:8px}
+.cert li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.info{display:grid;gap:26px}
+.info div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.info b{color:var(--gold);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding-top:5px}
+form{display:grid;gap:18px}
+label{font-size:14px;color:var(--mute);display:grid;gap:8px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:14px 16px;font:inherit;width:100%}
+textarea{min-height:130px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;padding:64px 0}
+footer{background:var(--bg3);border-top:1px solid var(--gold);padding:72px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:48px}
+footer h4{font-family:var(--serif);font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-size:16px;margin-bottom:22px}
+footer li{list-style:none;margin-bottom:12px;color:var(--mute)}
+footer a:hover{color:var(--gold)}
+.fb{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.fb span{border:1px solid #4d4421;color:var(--gold);padding:6px 14px;font-size:14px}
+.fine{margin-top:56px;padding-top:26px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:960px){
+.nav{padding:12px 20px;flex-wrap:wrap;gap:16px}.menu{display:block}.nav>.btn{display:none}
+.links{display:none;flex-direction:column;gap:14px;width:100%;order:5;padding:12px 0}.links.open{display:flex}
+.grid2,.cards,.vals,.cert,.fgrid,.pcards{grid-template-columns:1fr}.badges{grid-template-columns:1fr 1fr}
+.sec{padding:64px 0}.wrap{padding:0 20px}.card,.vals>div,.cert>div{padding:28px}.brand{font-size:20px}
+.info div{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="#home" data-go="home"><img class="logo" src="logo.png" alt="AGS logo">Atlas Global Supply</a>
+  <button class="menu" id="menu" aria-label="Menu">Menu</button>
+  <nav class="links" id="links">
+    <a href="#home" data-go="home">Home</a><a href="#products" data-go="products">Products</a><a href="#about" data-go="about">About</a><a href="#certifications" data-go="certifications">Certifications</a><a href="#contact" data-go="contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact" data-go="contact">Request a Quote</a>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="home">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">CFIA Licensed · Federal Corporation (CBCA)</div>
+    <h1>Premium Grains &amp; Teas. Certified. Traceable. Canadian.</h1>
+    <p class="lead">Atlas Global Supply is a CFIA-licensed federal importer delivering premium Basmati rice and fine teas to wholesale buyers, food service operators, and retailers across Canada.</p>
+    <div class="row"><a class="btn fill" href="#products" data-go="products">View Products</a><a class="btn ghost" href="#contact" data-go="contact">Request a Quote</a><a class="btn wa" href="https://wa.me/14168384151">Write me on WhatsApp</a></div>
+  </div></div>
+  <div class="badges">
+    <div><b>CFIA Licensed</b><span>Canadian Food Inspection Agency</span></div>
+    <div><b>SFCR Compliant</b><span>Safe Food for Canadians Regulations</span></div>
+    <div><b>Halal Certified</b><span>Internationally recognised</span></div>
+    <div><b>Bilingual Packaging</b><span>English &amp; French labelling</span></div>
+    <div><b>Full Traceability</b><span>Lot-level supply chain tracking</span></div>
+  </div>
+  <div class="sec"><div class="wrap">
+    <div class="eyebrow">Our Products</div><h2>Our Product Portfolio</h2>
+    <p class="lead">Sourced from certified estates and mills. Packaged for Canadian wholesale, food service, and retail.</p>
+    <div class="cards" style="margin-top:48px">
+      <button class="card" data-go="products" data-cat="rice"><h3 style="margin-top:0">Basmati &amp; Long Grain Rice</h3><p style="color:var(--gold);margin:6px 0 18px">Ghazniwal · Banoo · Hiwadwal</p><img class="pic" src="banoo-rice.jpg" alt="Banoo Basmati Rice bag" style="aspect-ratio:4/3;object-fit:contain;background:#0a120c"></button>
+      <button class="card" data-go="products" data-cat="tea"><h3 style="margin-top:0">Fine Teas</h3><p style="color:var(--gold);margin:6px 0 18px">Ghazniwal Tea · Banoo Tea</p><img class="pic" src="ghazniwal-green-tea.jpg" alt="Ghazniwal Green Tea box" style="aspect-ratio:4/3;object-fit:contain;background:#fff"></button>
+    </div>
+  </div></div>
+  <div class="sec alt"><div class="wrap grid2">
+    <img class="pic" src="rice-scoop.jpg" alt="Basmati rice in a burlap sack with a wooden scoop">
+    <div><div class="eyebrow">Why AGS</div><h2>Why Wholesale Buyers Choose AGS</h2>
+      <div class="list">
+        <div><i>01</i><section><h3>Federal Corporation</h3><p>Incorporated under the Canada Business Corporations Act (CBCA), a regulated, accountable entity built for long-term trade partnerships.</p></section></div>
+        <div><i>02</i><section><h3>Full Supply Chain Traceability</h3><p>Complete lot control and recall readiness from origin to delivery. Every shipment is traceable, documented, and audit-ready.</p></section></div>
+        <div><i>03</i><section><h3>Halal Certified</h3><p>100% Halal certification across all product lines, meeting the compliance requirements of food service operators and retail buyers.</p></section></div>
+        <div><i>04</i><section><h3>Food Service Ready</h3><p>Bulk packaging in 5 lb, 10 lb, 20 lb, and 40 lb formats designed for retail, high-volume catering, restaurant chains, and institutional buyers.</p></section></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="page" id="products">
+  <div class="alt sec"><div class="wrap">
+    <div class="eyebrow">Product Catalogue</div><h1 class="h1s">Explore Our Categories</h1>
+    <p class="lead" style="margin-top:20px">A curated, multi-level catalogue of premium food products. Choose a category to browse its brands, product lines, and available pack sizes. Every item is 100% Halal certified and CFIA compliant.</p>
+  </div></div>
+  <div class="sec"><div class="wrap">
+    <div id="v-cats">
+      <div class="cards">
+        <button class="card" data-cat="rice"><div class="n">01<span>&rarr;</span></div><h3>Rice</h3><small>Premium Basmati &amp; Long Grain</small><p>Premium Basmati and long grain rice from our house brands, in retail and bulk pack formats for wholesale, food service, and institutional buyers across Canada.</p><div class="tags"><span>Ghazniwal</span><span>Banoo</span><span>Hiwadwal</span></div></button>
+        <button class="card" data-cat="fruits"><div class="n">02<span>&rarr;</span></div><h3>Dried Fruits</h3><small>Premium Nuts &amp; Dried Fruits</small><p>Carefully sourced nuts and dried fruits for Canadian wholesale and retail buyers. Product listings and pack sizes are being added. Contact us for current availability.</p><div class="tags"><span>Almond</span><span>Green Raisin</span><span>Dried Apricot</span><span>Peanut</span></div></button>
+        <button class="card" data-cat="tea"><div class="n">03<span>&rarr;</span></div><h3>Tea</h3><small>Fine Green &amp; Black Teas</small><p>Carefully sourced green, black, and specialty teas in 500 g and 1 kg formats for retail shelves and wholesale buyers.</p><div class="tags"><span>Green Tea</span><span>Black Tea</span></div></button>
+        <button class="card" data-cat="kitchen"><div class="n">04<span>&rarr;</span></div><h3>Kitchenware</h3><small>Expanding Category</small><p>A new category under development. Subcategories and product listings will be added here as the assortment expands.</p><div class="tags"><span class="g">Catalogue expanding</span></div></button>
+      </div>
+    </div>
+    <div id="v-list" hidden>
+      <button class="back" data-act="cats">&larr; All categories</button>
+      <h2 id="lt"></h2><p class="lead" id="ls"></p>
+      <div id="lb"></div>
+    </div>
+    <div id="v-prod" hidden></div>
+  </div></div>
+  <div class="alt"><div class="wrap cta"><div><h2 style="font-size:40px;margin-bottom:6px">Ready to place a wholesale order?</h2><p class="lead">Contact our sales team for pricing, minimum order quantities, and delivery logistics.</p></div><a class="btn fill" href="#contact" data-go="contact">Request a Quote</a></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="alt sec"><div class="wrap"><div class="eyebrow">Our Company</div><h1 class="h1s">About Atlas Global Supply</h1><p class="lead" style="margin-top:20px">A federally incorporated Canadian importer delivering premium Basmati rice and fine teas to wholesale buyers, food service operators, and retailers across Canada.</p></div></div>
+  <div class="sec"><div class="wrap grid2" style="align-items:start">
+    <div><div class="eyebrow">Who We Are</div><h2>Built for the Canadian Market</h2>
+      <p class="lead" style="margin-bottom:20px">Atlas Global Supply Inc. is a federal corporation registered under the Canada Business Corporations Act (CBCA), headquartered in Toronto, Ontario. We are an active CFIA-licensed importer operating in full compliance with the Safe Food for Canadians Regulations (SFCR).</p>
+      <p class="lead" style="margin-bottom:20px">Our product portfolio spans premium Basmati and long grain rice, under the Silla Basmati, Ghazniwal, Hiwadwal, and Banoo brands, and fine teas including premium green tea and black and specialty blends. Every product line carries 100% Halal certification and bilingual English/French packaging compliant with Canadian labelling standards.</p>
+      <p class="lead">We serve wholesale buyers, food service operators, restaurant chains, and institutional buyers who require consistent quality, full supply chain traceability, and a regulated Canadian importer they can rely on.</p>
+      <div class="stats"><div><b>5</b><span>Active product brands</span></div><div><b>CFIA</b><span>Licensed federal importer</span></div><div><b>100%</b><span>Halal certified product lines</span></div><div><b>CBCA</b><span>Federal corporation, Canada</span></div></div>
+    </div>
+    <img class="pic" src="handshake.jpg" alt="Handshake between two business partners">
+  </div></div>
+  <div class="sec alt"><div class="wrap"><div class="eyebrow">Our Values</div><h2>What We Stand For</h2><p class="lead">Every decision we make, from sourcing to delivery, is guided by these principles.</p>
+    <div class="vals">
+      <div><i>01</i><section><h3>Regulatory Compliance</h3><p>Every product we import meets CFIA and SFCR standards. Compliance is not a checkbox. It is the foundation of every trade relationship we build.</p></section></div>
+      <div><i>02</i><section><h3>Supply Chain Transparency</h3><p>Full lot control and recall readiness from origin to delivery. Our buyers have complete visibility into the provenance of every shipment.</p></section></div>
+      <div><i>03</i><section><h3>Halal Integrity</h3><p>100% Halal certification across all product lines, meeting the compliance requirements of food service operators and retail buyers across Canada.</p></section></div>
+      <div><i>04</i><section><h3>Long-Term Partnerships</h3><p>We operate as a federal corporation under the CBCA, a regulated, accountable entity built for durable, trust-based trade partnerships.</p></section></div>
+    </div></div></div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="page" id="certifications">
+  <div class="sec"><div class="wrap">
+    <div class="eyebrow">Our Credentials</div><h1 class="h1s">Fully Compliant. Fully Documented.</h1>
+    <p class="lead" style="margin:20px 0 56px">Six distinct credentials that give wholesale buyers, food service operators, and retailers the confidence to source from Atlas Global Supply.</p>
+    <div class="cert">
+      <div><div class="hd"><i>01</i><div><h3>CFIA Licensed Importer</h3><span>Canadian Food Inspection Agency</span></div></div><p>Atlas Global Supply holds an active CFIA import licence, authorizing the importation of food products into Canada in full compliance with federal food safety requirements.</p><ul><li>Active import licence in good standing</li><li>Covers all product lines in our portfolio</li><li>Subject to CFIA inspection and audit</li></ul></div>
+      <div><div class="hd"><i>02</i><div><h3>SFCR Compliant</h3><span>Safe Food for Canadians Regulations</span></div></div><p>All operations adhere to the Safe Food for Canadians Regulations (SFCR), Canada's comprehensive food safety framework governing preventive controls, traceability, and licensing.</p><ul><li>Preventive control plan in place</li><li>Documented traceability procedures</li><li>Recall readiness protocols</li></ul></div>
+      <div><div class="hd"><i>03</i><div><h3>Halal Certified</h3><span>100% Across All Product Lines</span></div></div><p>Every product in our portfolio carries full Halal certification, meeting the compliance requirements of food service operators, retailers, and institutional buyers serving Muslim consumers.</p><ul><li>Certification covers all rice and tea lines</li><li>Third-party Halal certification body</li><li>Documentation available upon request</li></ul></div>
+      <div><div class="hd"><i>04</i><div><h3>Bilingual Packaging</h3><span>English / French Canadian Compliant</span></div></div><p>All products are packaged with standardized bilingual English/French labelling including full nutrition facts panels and allergen declarations, meeting Canadian Consumer Packaging and Labelling Act requirements.</p><ul><li>Full nutrition facts in both official languages</li><li>Allergen declarations compliant</li><li>Net quantity and ingredient lists bilingual</li></ul></div>
+      <div><div class="hd"><i>05</i><div><h3>Full Supply Chain Traceability</h3><span>Lot Control &amp; Recall Readiness</span></div></div><p>We maintain complete lot control from origin to delivery. Every shipment is traceable, documented, and audit-ready, enabling rapid response in the event of a product recall.</p><ul><li>Lot-level traceability from source to buyer</li><li>Documented chain of custody</li><li>Recall readiness tested and maintained</li></ul></div>
+      <div><div class="hd"><i>06</i><div><h3>Federal Corporation (CBCA)</h3><span>Canada Business Corporations Act</span></div></div><p>Atlas Global Supply Inc. is incorporated under the Canada Business Corporations Act, a regulated, accountable federal corporate structure that provides buyers with the legal certainty of a long-term trade partner.</p><ul><li>Federally registered in Canada</li><li>Annual corporate filings maintained</li><li>Accountable governance structure</li></ul></div>
+    </div>
+  </div></div>
+  <div class="alt"><div class="wrap cta"><div><h2 style="font-size:40px;margin-bottom:6px">Need compliance documentation?</h2><p class="lead">Contact our team to request certificates, lot documentation, or audit materials.</p></div><a class="btn fill" href="#contact" data-go="contact">Request Documents</a></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+  <div class="alt sec"><div class="wrap"><div class="eyebrow">Contact</div><h1 class="h1s">Request a Quote</h1><p class="lead" style="margin-top:20px">Tell us what you need. Our sales team will reply with pricing, minimum order quantities, and delivery logistics.</p></div></div>
+  <div class="sec"><div class="wrap grid2" style="align-items:start">
+    <div class="info">
+      <div><b>Address</b><span>105 Craighurst Ave, Toronto, ON M4R 1K1</span></div>
+      <div><b>Phone</b><a href="tel:+14168384151">+1 416-838-4151</a></div>
+      <div><b>Email</b><a href="mailto:sales@atlasglobalsupply.ca">sales@atlasglobalsupply.ca</a></div>
+      <div><b>Hours</b><span>Mon – Sun, 9:00 AM – 9:00 PM</span></div>
+      <div><b>WhatsApp</b><a href="https://wa.me/14168384151">+1 416-838-4151</a></div>
+    </div>
+    <form id="form">
+      <label>Name<input name="name" required></label>
+      <label>Company<input name="company"></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Product of interest<select name="product" id="fprod"><option>Rice</option><option>Tea</option><option>Dried Fruits</option><option>Other</option></select></label>
+      <label>Message<textarea name="msg"></textarea></label>
+      <button class="btn fill" type="submit">Send request</button>
+    </form>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img class="logo" src="logo.png" alt="AGS logo" style="margin-bottom:20px;width:64px;height:64px"><p style="color:var(--mute)">Canada's trusted B2B importer of premium Basmati rice and fine teas. CFIA licensed. Halal certified. Federally incorporated.</p><div class="fb"><span>CFIA</span><span>Halal</span><span>SFCR</span></div></div>
+    <div><h4>Products</h4><ul><li><a href="#products" data-go="products" data-cat="rice">Rice</a></li><li><a href="#products" data-go="products" data-cat="fruits">Dried Fruits</a></li><li><a href="#products" data-go="products" data-cat="tea">Tea</a></li><li><a href="#products" data-go="products" data-cat="kitchen">Kitchenware</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about" data-go="about">About Us</a></li><li><a href="#certifications" data-go="certifications">Certifications</a></li><li><a href="#contact" data-go="contact">Contact</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>105 Craighurst Ave, Toronto, ON M4R 1K1</li><li>+1 416-838-4151</li><li>sales@atlasglobalsupply.ca</li><li>Mon – Sun, 9:00 AM – 9:00 PM</li><li>WhatsApp: +1 416-838-4151</li></ul></div>
+  </div>
+  <div class="fine"><span>&copy; 2026 Atlas Global Supply Inc. All rights reserved. Federal Corporation (CBCA), Canada.</span><span>CFIA Licensed Importer · SFCR Compliant · Halal Certified</span></div>
+</div></footer>
+
+<script>
+var PRODUCTS={
+ ghaz:{n:"Ghazniwal Long Grain Rice",b:"Ghazniwal",cat:"rice",img:"ghazniwal-rice.jpg",sizes:["10 lb","20 lb","40 lb"],type:["Variety","1121 Long Grain Golden Sella Basmati"],d:"Premium Quality Extra Long Grain Golden Basmati Sella Rice, Variety 1121. Clean, consistent quality rice for hospitality, catering, and institutional high-volume buyers."},
+ ghaz40:{n:"Ghazniwal 40 lb Bulk Bag",b:"Ghazniwal",cat:"rice",img:"ghazniwal-40lb.jpg",sizes:["40 lb"],type:["Variety","1121 Long Grain Golden Sella Basmati"],d:"The Ghazniwal 1121 Golden Sella Basmati in a 40 lb woven bulk bag for food service and institutional kitchens."},
+ banoo:{n:"Banoo Basmati Rice",b:"Banoo",cat:"rice",img:"banoo-rice.jpg",sizes:["5 lb","10 lb","20 lb","40 lb"],type:["Variety","1121 Long Grain Golden Sella Basmati"],d:"Super Quality Long Grain Golden Sella Basmati, Variety 1121. Available in a full range of retail and wholesale pack sizes, from 5 lb consumer packs to 40 lb bulk bags for food service and institutional buyers."},
+ green:{n:"Ghazniwal Premium Green Tea",b:"Ghazniwal Tea",cat:"tea",img:"ghazniwal-green-tea.jpg",sizes:["500 g","1 kg"],type:["Type","Premium green tea"],d:"Antioxidant-rich green tea sourced from certified top tea estates, formatted for retail packaged sales and food service distribution."},
+ black:{n:"Black Tea",b:"Black &amp; specialty blends",cat:"tea",img:"",sizes:["500 g","1 kg"],type:["Type","Black &amp; specialty blends"],d:"Full-bodied black tea and aromatic specialty tea blends packaged for retail consumer shelves and wholesale buyers."}
+};
+var CATS={
+ rice:{t:"Rice",s:"Premium Basmati and long grain rice from our house brands: Ghazniwal, Banoo, and Hiwadwal.",ids:["ghaz","ghaz40","banoo"],f:"Rice"},
+ tea:{t:"Tea",s:"Fine green and black teas in 500 g and 1 kg formats for retail shelves and wholesale buyers.",ids:["green","black"],f:"Tea"},
+ fruits:{t:"Dried Fruits",s:"Premium nuts and dried fruits for Canadian wholesale and retail buyers.",soon:[["Almond","Premium-grade almonds sourced and graded for Canadian wholesale and retail buyers."],["Green Raisin","Sun-dried green raisins, cleaned and graded for retail shelves and bulk buyers."],["Dried Apricot","Naturally dried apricots selected for colour, texture, and consistent quality."],["Peanut","High-quality peanuts cleaned and graded for wholesale distribution."]],f:"Dried Fruits"},
+ kitchen:{t:"Kitchenware",s:"",soon:[],f:"Other"}
+};
+var pages=["home","products","about","certifications","contact"],cur=null;
+function $(i){return document.getElementById(i)}
+function show(p){
+  if(pages.indexOf(p)<0)p="home";
+  pages.forEach(function(x){$(x).classList.toggle("on",x===p)});
+  document.querySelectorAll(".links a").forEach(function(a){a.classList.toggle("on",a.dataset.go===p)});
+  $("links").classList.remove("open");
+  window.scrollTo(0,0);
+}
+function view(v){["v-cats","v-list","v-prod"].forEach(function(x){$(x).hidden=(x!=="v-"+v)});window.scrollTo(0,0)}
+function openCat(k){
+  cur=k;var c=CATS[k],h="";
+  $("lt").textContent=c.t;$("ls").textContent=c.s;
+  if(c.ids){
+    h='<div class="pcards">';
+    c.ids.forEach(function(id){var p=PRODUCTS[id];
+      h+='<button class="pcard" data-prod="'+id+'"><div class="im">'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'<em>Photo coming soon</em>')+'</div><div class="tx"><h3>'+p.n+'</h3><small>'+p.b+'</small><p>'+p.sizes.join(" · ")+'</p></div></button>'});
+    h+='</div>';
+  }else if(c.soon.length){
+    h='<div class="pcards">';
+    c.soon.forEach(function(p){h+='<div class="pcard"><div class="tx" style="padding:34px"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><span class="soon">Coming soon</span></div></div>'});
+    h+='</div>';
+  }else{
+    h='<div class="empty"><h3>Still expanding</h3><p class="lead" style="margin:auto">Kitchenware is a new category under development. Products will be added here soon. Coming soon.</p></div>';
+  }
+  $("lb").innerHTML=h;view("list");
+}
+function openProd(id){
+  var p=PRODUCTS[id],c=CATS[p.cat];
+  var im=p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'<div class="none">Product photography<br>coming soon</div>';
+  var sz=p.sizes.map(function(s){return "<span>"+s+"</span>"}).join("");
+  $("v-prod").innerHTML='<button class="back" data-act="list">&larr; Back to '+c.t+'</button>'+
+   '<div class="grid2" style="align-items:start"><div><div class="frame">'+im+'</div><p class="cap">'+p.n+' &mdash; product packaging</p></div>'+
+   '<div><h2>'+p.n+'</h2><p class="lead">'+p.d+'</p><div class="lab">Packaging sizes</div><div class="sz">'+sz+'</div>'+
+   '<div class="lab">Specifications</div><div class="spec"><div><span>'+p.type[0]+'</span><span>'+p.type[1]+'</span></div><div><span>Pack Sizes</span><span>'+p.sizes.join(" · ")+'</span></div><div><span>Packaging</span><span>Bilingual English / French</span></div><div><span>Certification</span><span>100% Halal, CFIA compliant</span></div></div>'+
+   '<div class="row" style="margin-top:36px"><a class="btn fill" href="#contact" data-go="contact" data-f="'+c.f+'">Request a Quote</a><button class="btn ghost" data-act="list">Back to '+c.t+'</button></div></div></div>';
+  view("prod");
+}
+document.addEventListener("click",function(e){
+  var t,a=e.target.closest("[data-go]");
+  if(a){
+    e.preventDefault();var p=a.dataset.go;
+    show(p);try{history.replaceState(null,"","#"+p)}catch(err){}
+    if(a.dataset.f)$("fprod").value=a.dataset.f;
+    if(p==="products"){a.dataset.cat?openCat(a.dataset.cat):view("cats")}
+    return;
+  }
+  if(t=e.target.closest("[data-prod]"))return openProd(t.dataset.prod);
+  if(t=e.target.closest("[data-cat]"))return openCat(t.dataset.cat);
+  if(t=e.target.closest("[data-act]")){t.dataset.act==="cats"?view("cats"):openCat(cur)}
+});
+$("menu").onclick=function(){$("links").classList.toggle("open")};
+$("form").onsubmit=function(e){
+  e.preventDefault();var d=new FormData(e.target);
+  var body="Name: "+d.get("name")+"\nCompany: "+d.get("company")+"\nEmail: "+d.get("email")+"\nProduct: "+d.get("product")+"\n\n"+d.get("msg");
+  location.href="mailto:sales@atlasglobalsupply.ca?subject="+encodeURIComponent("Quote request: "+d.get("product"))+"&body="+encodeURIComponent(body);
+};
+function route(){var h="";try{h=location.hash.slice(1)}catch(err){}show(h);if(h==="products")view("cats")}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
